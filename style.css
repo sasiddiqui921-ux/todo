@@ -1,0 +1,192 @@
+/* ---------- Basic page setup ---------- */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #e8f0eb;   /* light green-grey page background */
+  color: #222222;              /* text color */
+  margin: 0;
+  padding: 30px 15px;
+}
+
+/* The white box that holds the whole app */
+.app {
+  background-color: white;
+  max-width: 650px;
+  margin: 0 auto;              /* centers the box */
+  padding: 25px;
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+}
+
+h1 {
+  margin: 0;
+}
+
+.summary {
+  color: #666666;
+  margin-bottom: 20px;
+}
+
+/* ---------- Add task form ---------- */
+form {
+  display: flex;               /* puts items side by side */
+  flex-wrap: wrap;             /* lets them wrap on small screens */
+  gap: 8px;
+}
+
+#task-input {
+  flex: 1;                     /* text box takes the leftover space */
+  min-width: 180px;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #bbbbbb;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+button {
+  padding: 10px 16px;
+  background-color: #1f6f50;   /* green button */
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #17553d;   /* darker green when mouse is over it */
+}
+
+/* ---------- Filter buttons and search ---------- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 10px 0;
+}
+
+.filter {
+  background-color: white;
+  color: #333333;
+  border: 1px solid #bbbbbb;
+  padding: 6px 12px;
+}
+
+.filter:hover {
+  background-color: #eeeeee;
+}
+
+/* The filter that is currently selected */
+.filter.active {
+  background-color: #222222;
+  color: white;
+}
+
+/* ---------- Task list ---------- */
+ul {
+  list-style: none;            /* removes bullet points */
+  padding: 0;
+  margin: 0;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid #dddddd;
+  border-left: 5px solid green;   /* colored stripe shows priority */
+}
+
+.task.high {
+  border-left-color: red;
+}
+
+.task.medium {
+  border-left-color: orange;
+}
+
+.task.low {
+  border-left-color: green;
+}
+
+.body {
+  flex: 1;                     /* text area fills the space */
+}
+
+.meta {
+  font-size: 13px;
+  color: #777777;
+  margin-top: 3px;
+}
+
+.meta.overdue {
+  color: red;
+  font-weight: bold;
+}
+
+/* Completed tasks get a line through them */
+.task.done .title {
+  text-decoration: line-through;
+  color: #999999;
+}
+
+.edit-input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* ---------- Edit and Delete buttons ---------- */
+.actions {
+  display: flex;
+  gap: 5px;
+}
+
+.icon {
+  background-color: white;
+  color: #555555;
+  border: 1px solid #cccccc;
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+.icon:hover {
+  background-color: #eeeeee;
+}
+
+.icon.delete {
+  color: red;
+}
+
+/* ---------- Empty message and footer ---------- */
+.empty {
+  text-align: center;
+  color: #777777;
+  padding: 25px 0;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.link {
+  background: none;
+  color: #555555;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.link:hover {
+  background: none;
+  text-decoration: underline;
+}
+
+.link.danger {
+  color: red;
+}

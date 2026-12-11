@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Today's tasks</h1>
+      <p id="summary" class="summary"></p> <!-- --7--- -->
+     
+    </header>
+
+    <form id="task-form" autocomplete="off"> <!-- ----- 1 -->
+      <input id="task-input" type="text" placeholder="What needs doing?"
+       maxlength="120" aria-label="New task" required> <!-- --2--- -->
+      <select id="priority" aria-label="Priority"><!-- --3--- -->
+        <option value="low">Low</option>
+        <option value="medium" selected>Medium</option>
+        <option value="high">High</option>
+      </select>
+      <input id="due-date" type="date" aria-label="Due date"> <!-- --4--- -->
+      <button type="submit">Add task</button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Filter tasks"> <!-- --9--- -->
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="active">Active</button>
+        <button class="filter" data-filter="completed">Completed</button>
+      </div>
+      <input id="search" type="search" 
+      placeholder="Search tasks" aria-label="Search tasks"><!-- ---8-- -->
+    </div>
+
+    <ul id="task-list"></ul> <!-- ---5--- -->
+    <p id="empty" class="empty" hidden></p> <!-- --6-- -->
+
+    <footer>
+      <button id="clear-completed" class="link">Clear completed</button>
+      <button id="clear-all" class="link danger">Delete all</button>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
